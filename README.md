@@ -1,36 +1,66 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Aurelia Jewellery
 
-## Getting Started
+This project is separated into two folders:
 
-First, run the development server:
+- `frontend/` — **React.js (Next.js)** storefront UI
+- `backend/` — **Node.js (Express + MongoDB)** REST API
+
+## Folder Structure
+
+```text
+jewellery/
+├── frontend/          # React.js / Next.js app
+│   ├── public/        # Static images & assets
+│   ├── src/           # React components, pages, styles, API client
+│   ├── next.config.ts # Proxies /api/* requests to the Node.js backend
+│   └── package.json
+├── backend/           # Node.js / Express API
+│   ├── lib/           # MongoDB store & seed data
+│   ├── routes/        # Express route handlers (/api/*)
+│   ├── index.mjs      # Node.js server entry point (port 5000)
+│   └── package.json
+└── package.json       # Root scripts to run both together
+```
+
+## Setup
+
+1. Install dependencies for root, `frontend`, and `backend`:
+
+```bash
+npm install
+npm run install:all
+```
+
+2. Create `backend/.env.local` (see `backend/.env.example`) and set your MongoDB Atlas credentials. Keep this file private; it is ignored by Git.
+
+```env
+MONGODB_URI=mongodb+srv://<username>:<password>@cluster0.ebox3pj.mongodb.net/
+MONGODB_DB=jewellery
+```
+
+Do not prefix either variable with `NEXT_PUBLIC_` or put the MongoDB URI in React code.
+
+## Run locally
+
+Run both React (`frontend`) and Node (`backend`) together from the root folder:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Or run each folder separately in two terminals:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+# Terminal 1 - Node.js API (http://127.0.0.1:5000)
+cd backend
+npm run dev
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+# Terminal 2 - React.js / Next.js app (http://localhost:3000)
+cd frontend
+npm run dev
+```
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The React app sends requests to `/api`; Next.js proxies those requests to the
+Node.js API, which reads and writes data in MongoDB Atlas. For a separately
+hosted API, set `API_HOST=0.0.0.0` in `backend` and set `API_ORIGIN` in
+`frontend` to the API's URL.

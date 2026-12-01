@@ -1,0 +1,21 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-serif: var(--font-serif), "Georgia", serif;
+  --font-sans: var(--font-sans), "Helvetica Neue", Arial, sans-serif;
+  --font-script: var(--font-script), cursive;
+}
+
+body {
+  background-color: #ffffff;
+  color: #241e18;
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+.font-serif {
+  font-family: var(--font-serif), Georgia, serif;
+}
+
+.font-script {
+  font-family: var(--font-script), cursive;
+}

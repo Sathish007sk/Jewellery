@@ -1,0 +1,16 @@
+{
+  "name": "aurelia-backend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --env-file-if-exists=../.env.local --env-file-if-exists=.env.local --env-file-if-exists=.env --watch index.mjs",
+    "start": "node --env-file-if-exists=../.env.local --env-file-if-exists=.env.local --env-file-if-exists=.env index.mjs"
+  },
+  "dependencies": {
+    "cors": "^2.8.6",
+    "express": "^5.3.0",
+    "jewellery": "file:..",
+    "mongodb": "^7.9.1"
+  }
+}
